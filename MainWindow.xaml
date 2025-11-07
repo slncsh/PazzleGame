@@ -1,0 +1,51 @@
+﻿<Window x:Class="PazzleGame.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:PazzleGame"
+        mc:Ignorable="d"
+        Title="Пятнашки" Height="500" Width="500"
+        WindowStartupLocation="CenterScreen">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <TextBlock Grid.Row="0"
+                   Text="Пятнашки"
+                   FontSize="24"
+                   FontWeight="Bold"
+                   HorizontalAlignment="Center"
+                   Margin="10"/>
+        <UniformGrid Grid.Row="1"
+                     Name="GameBoard"
+                     Rows="4"
+                     Columns="4"
+                     Margin="20"
+                     Background="LightGray">
+            
+        </UniformGrid>
+        <StackPanel Grid.Row="2"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Center"
+                    Margin="10">
+            <Button Name="NewGameBotton"
+                    Content="Новая игра "
+                    Click="NewGameButton_Click"
+                    Margin="5"
+                    Padding="10,5"/>
+            <Button Name="ShuffleButton"
+                    Content="Перемешать"
+                    Click="ShuffleButton_Click"
+                    Margin="5"
+                    Padding="10,5"/>
+            <TextBlock Name="MovesCounter"
+                       Text="Ходы:0"
+                       VerticalAlignment="Center"
+                       Margin="10"
+                       FontSize="16"/>
+        </StackPanel>
+    </Grid>
+</Window>
